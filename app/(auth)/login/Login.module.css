@@ -1,0 +1,326 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--background);
+}
+
+/* ---------- Background image slot ---------- */
+
+.bg {
+  --bg-blur: 12px; /* tweak the blur strength here */
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--primary), var(--accent));
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: center;
+  animation: bgIn 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Soft white veil at the top so the logo reads clearly */
+.bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.35) 28%,
+    rgba(255, 255, 255, 0) 58%
+  );
+}
+
+/* Blur that fades out toward the middle of the page */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--bg-blur));
+  backdrop-filter: blur(var(--bg-blur));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 15%, transparent 48%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 15%, transparent 48%);
+}
+
+/* ---------- Logo (top-left) ---------- */
+
+.logo {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px;
+  border-radius: 16px;
+  /* background: var(--background); */
+  color: var(--foreground);
+  text-decoration: none;
+  animation: logoIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards;
+}
+
+.logoSlot {
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ---------- Centered card ---------- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+}
+
+.card {
+  --rise: 28px;
+
+  width: 100%;
+  max-width: 440px;
+  padding: 44px 40px 36px;
+  border-radius: 28px;
+  background: var(--background);
+  box-shadow: 0 24px 60px rgba(8, 40, 28, 0.22);
+  animation: cardIn 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
+}
+
+.subtitle {
+  margin: 0 0 36px;
+  max-width: 34ch;
+  font-size: 0.8rem;
+  font-weight: bold;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--foreground) 65%, white);
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s backwards;
+}
+
+.googleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 54px;
+  padding: 0 20px;
+  border: 1.5px solid var(--muted);
+  border-radius: 14px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s backwards;
+}
+
+@media (hover: hover) {
+  .googleBtn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 5%, white);
+  }
+}
+
+.googleBtn:active:not(:disabled) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, white);
+}
+
+.googleBtn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.googleBtn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--muted);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.error {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: #b42318;
+}
+
+.legal {
+  margin: 28px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--foreground) 50%, white);
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s backwards;
+}
+
+/* ---------- Entrance animations ---------- */
+
+@keyframes bgIn {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise)) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+  .bgImage {
+    object-position: 50% 15%; /* keep the face visible above the card */
+  }
+
+  .logo {
+    top: max(16px, env(safe-area-inset-top));
+    left: 16px;
+  }
+
+  .content {
+    align-items: end;
+    padding: 96px 12px calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .card {
+    --rise: 56px;
+
+    padding: 30px 22px 24px;
+    border-radius: 24px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    margin-bottom: 28px;
+  }
+
+  .googleBtn {
+    height: 56px;
+  }
+
+  .legal {
+    margin-top: 22px;
+  }
+}
+
+/* Phones turned sideways: keep the card reachable */
+@media (max-height: 520px) and (orientation: landscape) {
+  .content {
+    align-items: start;
+    padding: 88px 24px 24px;
+  }
+
+  .card {
+    padding: 24px 28px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    margin-bottom: 20px;
+  }
+
+  .legal {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgImage,
+  .logo,
+  .card,
+  .title,
+  .subtitle,
+  .googleBtn,
+  .legal {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 1.6s;
+  }
+
+  .googleBtn {
+    transition: none;
+  }
+}

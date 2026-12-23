@@ -1,0 +1,142 @@
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.listen rect {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.listen rect:nth-child(even) {
+  fill: var(--accent);
+}
+
+.listen:hover rect,
+.live.listen rect,
+:global(a:hover) .listen rect,
+:global(button:hover) .listen rect {
+  animation: bars 0.9s ease-in-out infinite alternate;
+}
+
+.listen rect:nth-child(2) { animation-delay: -0.2s; }
+.listen rect:nth-child(3) { animation-delay: -0.5s; }
+.listen rect:nth-child(4) { animation-delay: -0.35s; }
+.listen rect:nth-child(5) { animation-delay: -0.1s; }
+
+@keyframes bars {
+  from { transform: scaleY(0.35); }
+  to   { transform: scaleY(1); }
+}
+
+.write path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.write .caret {
+  fill: var(--accent);
+}
+
+.write:hover path,
+:global(a:hover) .write path,
+:global(button:hover) .write path {
+  animation: draw 0.5s ease both;
+}
+
+.live.write path {
+  animation: drawLoop 2.4s ease-in-out infinite;
+}
+
+.write path:nth-child(2) { animation-delay: 0.25s; }
+.write path:nth-child(3) { animation-delay: 0.5s; }
+
+.write:hover .caret,
+.live.write .caret,
+:global(a:hover) .write .caret,
+:global(button:hover) .write .caret {
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes drawLoop {
+  0%        { stroke-dashoffset: 1; }
+  35%, 85%  { stroke-dashoffset: 0; }
+  100%      { stroke-dashoffset: 1; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.remember path,
+.remember rect {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.remember .body {
+  fill: color-mix(in srgb, var(--accent) 16%, #fff);
+}
+
+.remember .paper {
+  fill: #fff;
+  stroke: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.remember .front {
+  fill: color-mix(in srgb, var(--accent) 38%, #fff);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+.remember:hover .paper,
+:global(a:hover) .remember .paper,
+:global(button:hover) .remember .paper {
+  transform: translateY(-3.2px);
+}
+
+.remember:hover .front,
+:global(a:hover) .remember .front,
+:global(button:hover) .remember .front {
+  transform: scaleY(0.8);
+}
+
+.live.remember .paper {
+  animation: rise 2.4s ease-in-out infinite;
+}
+
+.live.remember .front {
+  animation: flap 2.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3.2px); }
+}
+
+@keyframes flap {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon *,
+  .icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,16 @@
+.container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: absolute;
+  top: 100px;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  object-fit: cover;
+  /* object-position: center; */
+}

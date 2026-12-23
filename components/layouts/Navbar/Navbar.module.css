@@ -1,0 +1,293 @@
+/* ---------- Logo (top-left) ---------- */
+
+.logo {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  left: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.logoHidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.logoImg {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.wordmark {
+  color: var(--primary);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo:focus-visible,
+.item:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Dock ---------- */
+
+.dock {
+  position: fixed;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+  pointer-events: none;
+  animation: dockIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s backwards;
+}
+
+@keyframes dockIn {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Glass bar ---------- */
+
+.bar {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  max-width: 440px;
+  height: 68px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--muted) 50%, transparent);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(22px) saturate(1.9);
+  backdrop-filter: blur(22px) saturate(1.9);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -10px 18px rgba(255, 255, 255, 0.25) inset,
+    0 2px 6px rgba(23, 23, 23, 0.06),
+    0 22px 44px -14px rgba(27, 138, 90, 0.4);
+  pointer-events: auto;
+}
+
+/* glossy highlight along the top edge */
+.bar::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 18px;
+  left: 18px;
+  height: 38%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+/* the sliding glass pill under the active tab */
+.indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: 0;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, white);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.8));
+  box-shadow:
+    0 8px 18px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 2px 4px rgba(23, 23, 23, 0.08),
+    inset 0 1px 1px #fff,
+    inset 0 -8px 14px color-mix(in srgb, var(--accent) 14%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.45, 0.5, 1),
+    width 0.5s cubic-bezier(0.34, 1.45, 0.5, 1),
+    opacity 0.2s ease;
+}
+
+/* ---------- Tabs ---------- */
+
+.item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 4px;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--foreground) 62%, transparent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.25s ease;
+}
+
+.item:hover,
+.itemActive {
+  color: var(--primary);
+}
+
+.icon {
+  flex: none;
+  transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+.itemActive .icon {
+  transform: translateY(-1px) scale(1.08);
+}
+
+.item:active .icon {
+  transform: scale(0.88);
+}
+
+.label {
+  max-width: 100%;
+  overflow: hidden;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Get started button ---------- */
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 68px;
+  padding: 0 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary), #000 12%);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 12px 26px -10px rgba(27, 138, 90, 0.6);
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+.arrow {
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.cta:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 16px 32px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.cta:hover .arrow {
+  transform: translateX(3px);
+}
+
+.cta:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 819px) {
+  .logo {
+    left: 16px;
+  }
+
+  .logoImg {
+    height: 42px;
+  }
+
+  /* the Get Started pill becomes a round button next to the bar */
+  .cta {
+    width: 68px;
+    padding: 0;
+  }
+
+  .ctaLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .dock {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .bar {
+    height: 64px;
+  }
+
+  .cta {
+    width: 64px;
+    height: 64px;
+  }
+
+  .item {
+    font-size: 0.64rem;
+  }
+}
+
+@media (min-width: 820px) {
+  .item {
+    min-width: 88px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    animation: none;
+  }
+
+  .logo,
+  .indicator,
+  .item,
+  .icon,
+  .cta,
+  .arrow {
+    transition: none;
+  }
+}
